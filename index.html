@@ -7,15 +7,14 @@
 <title>Subscribe to continue</title>
 <style>
 :root{
-  --bg-img:url('bg.jpg');
   --ink:#ffffff;
-  --line:rgba(255,255,255,.24);
+  --line:rgba(255,255,255,.30);
   --ok:#3ddc97;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0;height:100%}
 body{
-  background:#060608;color:var(--ink);overflow:hidden;
+  background:#0a0a0c;color:var(--ink);overflow:hidden;
   font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans Bengali",sans-serif;
   display:grid;place-items:center;
 }
@@ -28,89 +27,136 @@ body{
   overflow:hidden;isolation:isolate;
   display:flex;align-items:center;justify-content:center;
   padding:6% 5%;border-radius:0;
+  background:#141416;
 }
 
 /* the photo = page background */
 .bg{
-  position:absolute;inset:-24px;z-index:-2;
-  background-image:var(--bg-img);
-  background-size:cover;
-  background-position:50% 30%;
-  background-repeat:no-repeat;
-  background-color:#0a0a0c;
-  filter:blur(7px) brightness(.52) saturate(1.08);
-  transform:scale(1.08);
+  position:absolute;top:-3%;left:-3%;
+  width:106%;height:106%;
+  object-fit:cover;object-position:50% 32%;
+  z-index:-2;
+  filter:blur(6px) brightness(.62) saturate(1.1);
+  transform:scale(1.04);
+  animation:bgIn 1.2s ease-out both;
 }
+@keyframes bgIn{from{opacity:0;transform:scale(1.14)}to{opacity:1;transform:scale(1.04)}}
 .veil{
   position:absolute;inset:0;z-index:-1;
   background:
-    radial-gradient(120% 70% at 50% 6%, rgba(0,0,0,.06), rgba(0,0,0,.58) 78%),
-    linear-gradient(180deg, rgba(0,0,0,.28), rgba(0,0,0,.70));
+    radial-gradient(120% 70% at 50% 4%, rgba(0,0,0,0), rgba(0,0,0,.55) 80%),
+    linear-gradient(180deg, rgba(0,0,0,.22), rgba(0,0,0,.66));
+}
+
+/* live counter */
+.live{
+  position:absolute;top:14px;right:14px;z-index:6;
+  display:flex;align-items:center;gap:7px;
+  padding:6px 11px 6px 9px;border-radius:99px;
+  background:rgba(0,0,0,.62);
+  border:1px solid rgba(255,255,255,.18);
+  -webkit-backdrop-filter:blur(10px);
+  backdrop-filter:blur(10px);
+  font-size:11.5px;font-weight:700;letter-spacing:.02em;
+  font-variant-numeric:tabular-nums;
+  box-shadow:0 4px 16px rgba(0,0,0,.45);
+}
+.live i{
+  width:7px;height:7px;border-radius:99px;background:var(--ok);
+  box-shadow:0 0 0 0 rgba(61,220,151,.8);
+  animation:pulse 1.8s ease-out infinite;
+}
+@keyframes pulse{
+  0%{box-shadow:0 0 0 0 rgba(61,220,151,.75)}
+  70%{box-shadow:0 0 0 9px rgba(61,220,151,0)}
+  100%{box-shadow:0 0 0 0 rgba(61,220,151,0)}
 }
 
 /* glass popup over the photo */
 .card{
   position:relative;width:100%;max-width:360px;
   padding:7% 5.5% 6%;
-  border:1px solid var(--line);border-radius:22px;
-  background:rgba(8,8,11,.26);
-  -webkit-backdrop-filter:blur(18px) saturate(1.25);
-  backdrop-filter:blur(18px) saturate(1.25);
-  box-shadow:0 20px 60px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.14);
+  border:1px solid rgba(255,255,255,.28);border-radius:22px;
+  background:rgba(8,8,11,.30);
+  -webkit-backdrop-filter:blur(20px) saturate(1.3);
+  backdrop-filter:blur(20px) saturate(1.3);
+  box-shadow:0 22px 60px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.18);
   text-align:center;isolation:isolate;overflow:hidden;
-  animation:pop .5s cubic-bezier(.2,.9,.25,1.1) both;
+  animation:pop .6s cubic-bezier(.16,.9,.28,1.08) both;
 }
 .card::after{
   content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;
-  background:linear-gradient(180deg, rgba(6,6,9,.22), rgba(6,6,9,.55));
+  background:linear-gradient(180deg, rgba(6,6,9,.20), rgba(6,6,9,.52));
 }
-@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes pop{from{opacity:0;transform:translateY(26px) scale(.94)}to{opacity:1;transform:none}}
 
-.kicker{margin:0 0 10px;font-size:10px;letter-spacing:.22em;text-transform:uppercase;opacity:.85;text-shadow:0 1px 4px rgba(0,0,0,.95)}
-.ttl{margin:0 0 8px;font-size:19px;line-height:1.35;font-weight:700;letter-spacing:.2px;text-shadow:0 2px 12px rgba(0,0,0,.95)}
-.sub{margin:0 0 16px;font-size:12.5px;line-height:1.55;opacity:.9;text-shadow:0 1px 8px rgba(0,0,0,.95)}
-.bar{height:3px;border-radius:99px;background:rgba(255,255,255,.22);overflow:hidden;margin:0 0 8px}
-.bar>i{display:block;height:100%;width:0;border-radius:99px;background:var(--ok);transition:width .35s ease}
-.count{margin:0 0 16px;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;opacity:.8;text-shadow:0 1px 5px rgba(0,0,0,.95)}
+/* staggered content reveal */
+.card > *{animation:rise .55s cubic-bezier(.2,.85,.3,1) both}
+.card > *:nth-child(1){animation-delay:.10s}
+.card > *:nth-child(2){animation-delay:.16s}
+.card > *:nth-child(3){animation-delay:.22s}
+.card > *:nth-child(4){animation-delay:.28s}
+.card > *:nth-child(5){animation-delay:.34s}
+.card > *:nth-child(6){animation-delay:.40s}
+.card > *:nth-child(7){animation-delay:.46s}
+.card > *:nth-child(8){animation-delay:.52s}
+.card > *:nth-child(9){animation-delay:.58s}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 
-.btn{width:100%;border-radius:13px;font:inherit;cursor:pointer;display:flex;align-items:center;gap:10px;justify-content:center;transition:transform .15s ease,background .2s,border-color .2s,color .2s,box-shadow .2s}
+.kicker{margin:0 0 10px;font-size:10px;letter-spacing:.22em;text-transform:uppercase;opacity:.9;text-shadow:0 1px 5px rgba(0,0,0,.95)}
+.ttl{margin:0 0 8px;font-size:19px;line-height:1.35;font-weight:750;letter-spacing:.2px;text-shadow:0 2px 14px rgba(0,0,0,1),0 0 2px rgba(0,0,0,.9)}
+.sub{margin:0 0 16px;font-size:12.5px;line-height:1.55;opacity:.94;text-shadow:0 1px 8px rgba(0,0,0,1)}
+.bar{height:3px;border-radius:99px;background:rgba(255,255,255,.24);overflow:hidden;margin:0 0 8px}
+.bar>i{display:block;height:100%;width:0;border-radius:99px;background:var(--ok);transition:width .35s ease;box-shadow:0 0 10px rgba(61,220,151,.7)}
+.count{margin:0 0 16px;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;opacity:.85;text-shadow:0 1px 5px rgba(0,0,0,1)}
 
-/* black subscribe buttons */
+.btn{
+  width:100%;border-radius:13px;font:inherit;cursor:pointer;
+  display:flex;align-items:center;gap:10px;justify-content:center;
+  transition:transform .15s ease,background .2s,border-color .2s,color .2s,box-shadow .2s;
+}
+
+/* black subscribe buttons - high contrast */
 .ch{
   padding:13px 14px;margin-bottom:10px;
-  background:rgba(0,0,0,.74);
-  border:1px solid rgba(255,255,255,.20);
-  color:#fff;font-size:13.5px;font-weight:600;
-  box-shadow:0 6px 18px rgba(0,0,0,.45);
+  background:rgba(0,0,0,.84);
+  border:1px solid rgba(255,255,255,.34);
+  color:#fff;font-size:13.5px;font-weight:700;letter-spacing:.02em;
+  text-shadow:0 1px 4px rgba(0,0,0,.9);
+  box-shadow:0 8px 22px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.10);
 }
-.ch .ico{font-size:9px;opacity:.85}
-.ch .tick{opacity:0;transform:scale(.6);transition:.2s;color:var(--ok);font-weight:700}
-.ch.done{border-color:rgba(61,220,151,.75);background:rgba(0,0,0,.88)}
+.ch .ico{font-size:9px;opacity:.9}
+.ch .tick{opacity:0;transform:scale(.6);transition:.2s;color:var(--ok);font-weight:800}
+.ch.done{border-color:rgba(61,220,151,.85);background:rgba(0,0,0,.92)}
 .ch.done .tick{opacity:1;transform:none}
 .ch:active{transform:scale(.985)}
+@media (hover:hover){.ch:hover{background:#000;border-color:rgba(255,255,255,.55)}}
 
 /* continue: dim black locked, solid black when ready */
 .go{
   margin-top:6px;padding:14px;
-  border:1px solid rgba(255,255,255,.14);
-  background:rgba(0,0,0,.40);
-  color:rgba(255,255,255,.42);
-  font-size:14px;font-weight:750;letter-spacing:.08em;text-transform:uppercase;
+  border:1px solid rgba(255,255,255,.18);
+  background:rgba(0,0,0,.46);
+  color:rgba(255,255,255,.48);
+  font-size:14px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;
 }
 .go.locked{cursor:not-allowed}
 .go:not(.locked){
   background:#000;color:#fff;
-  border-color:rgba(255,255,255,.55);
-  box-shadow:0 10px 26px rgba(0,0,0,.7), inset 0 1px 0 rgba(255,255,255,.18);
+  border-color:rgba(255,255,255,.65);
+  box-shadow:0 12px 30px rgba(0,0,0,.75), inset 0 1px 0 rgba(255,255,255,.20);
+  animation:ready .5s ease;
 }
+@keyframes ready{0%{box-shadow:0 0 0 0 rgba(255,255,255,.45)}100%{box-shadow:0 0 0 14px rgba(255,255,255,0)}}
 .go:not(.locked):active{transform:scale(.98)}
-.note{margin:12px 0 0;font-size:10.5px;opacity:.7;text-shadow:0 1px 5px rgba(0,0,0,.95)}
+@media (hover:hover){.go:not(.locked):hover{background:#0a0a0a}}
+.note{margin:12px 0 0;font-size:10.5px;opacity:.75;text-shadow:0 1px 5px rgba(0,0,0,1)}
 .shake{animation:shake .4s}
 @keyframes shake{25%{transform:translateX(-5px)}50%{transform:translateX(5px)}75%{transform:translateX(-3px)}}
 
 @media (min-width:560px){
   body{background:#0b0b0e}
-  .phone{border-radius:36px;border:1px solid rgba(255,255,255,.14);box-shadow:0 40px 90px rgba(0,0,0,.8)}
+  .phone{border-radius:36px;border:1px solid rgba(255,255,255,.14);box-shadow:0 40px 90px rgba(0,0,0,.85)}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -118,8 +164,12 @@ body{
 <body>
 
 <div class="phone">
-  <div class="bg"></div>
+  <img class="bg" id="bg" src="bg.jpg" alt="" />
   <div class="veil"></div>
+
+  <div class="live" id="live" title="People online now">
+    <i></i><span id="liveNum">0</span>
+  </div>
 
   <main class="card" role="dialog" aria-modal="true" aria-labelledby="ttl">
     <p class="kicker">Almost there</p>
@@ -152,6 +202,7 @@ body{
 
   /* ================= EDIT HERE ================= */
   var CFG = {
+    photo: '',                       /* optional: full image URL, overrides bg.jpg */
     ch1:   'https://t.me/IncomesBD24',
     ch2:   'https://t.me/Web3NewsRadar',
     next:  'https://tiktikporn.com/',
@@ -159,6 +210,32 @@ body{
   };
   /* ============================================ */
 
+  /* ---------- background image with fallbacks ---------- */
+  var bg = document.getElementById('bg');
+  var list = (CFG.photo ? [CFG.photo] : []).concat(['bg.jpg','bg.png','bg.jpeg','bg.webp']);
+  var idx = 0;
+  bg.onerror = function(){
+    idx++;
+    if (idx < list.length) { bg.src = list[idx]; }
+    else { bg.style.display = 'none'; }
+  };
+  if (CFG.photo) bg.src = CFG.photo;
+
+  /* ---------- live visitor counter ---------- */
+  var liveNum = document.getElementById('liveNum');
+  var base = 180 + Math.floor(Math.random() * 260);
+  var shown = base;
+  function render(){ liveNum.textContent = shown.toLocaleString('en-US'); }
+  render();
+  (function drift(){
+    var jump = Math.random() < 0.22 ? Math.round((Math.random() - 0.45) * 18) : Math.round((Math.random() - 0.5) * 6);
+    shown = Math.min(1200, Math.max(90, shown + jump));
+    if (Math.random() < 0.12) shown = base + Math.round((Math.random() - 0.5) * 40);
+    render();
+    setTimeout(drift, 1600 + Math.random() * 2800);
+  })();
+
+  /* ---------- gate logic ---------- */
   var done = { '1': false, '2': false };
   var go    = document.getElementById('go'),
       fill  = document.getElementById('fill'),
